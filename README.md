@@ -20,7 +20,7 @@ count are grouped into onefetch's gray "Other" segment.
 
 ## Compatibility
 
-Maintained against Yazi/Ya `26.8.15`.
+Maintained against Yazi/Ya `26.9.1`.
 
 Requires Yazi 26.8.15 or newer.
 
