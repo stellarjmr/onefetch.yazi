@@ -25,17 +25,19 @@ local DISABLED_FIELDS = {
 	"head",
 	"pending",
 	"version",
+	"unreleased",
 	"created",
 	"dependencies",
 	"authors",
 	"last-change",
+	"activity",
 	"contributors",
 	"url",
 	"commits",
 	"churn",
 	"lines-of-code",
 	"size",
-	"license",
+	"licenses",
 }
 
 -- onefetch prints the "Other" chip with a plain SGR color. Keep such colors as
@@ -400,7 +402,7 @@ local function fetch(root, opts)
 	local args = {
 		"--no-title",
 		"--no-art",
-		"--no-color-palette",
+		"--no-color-blocks",
 		"--true-color",
 		"always",
 		"--number-of-languages",
@@ -517,11 +519,11 @@ function M:entry(job)
 	finish(root, languages or {}, message)
 	if kind == "missing" then
 		if first_time("missing") then
-			notify("error", "Cannot run onefetch (" .. message .. "). Install onefetch 2.22.0 or newer.")
+			notify("error", "Cannot run onefetch (" .. message .. "). Install onefetch 3.4.0 or newer.")
 		end
 	elseif kind == "failed" and message:find("^error:") then
 		-- onefetch rejected its arguments ("Error:" marks runtime failures):
-		-- an onefetch older than 2.22.0, or a typo in the `args` option.
+		-- an onefetch older than 3.4.0, or a typo in the `args` option.
 		if force or first_time("arguments") then
 			notify("error", message)
 		end

@@ -11,9 +11,10 @@ count are grouped into onefetch's gray "Other" segment.
 
 ## Requirements
 
-- [onefetch](https://github.com/o2sh/onefetch) 2.22.0 or newer on `PATH`
-  (`brew install onefetch`, `cargo install onefetch`, ...). Version 2.22.0
-  added the `--nerd-fonts` icons this plugin displays.
+- [onefetch](https://github.com/o2sh/onefetch) 3.4.0 or newer on `PATH`
+  (`brew install onefetch`, `cargo install onefetch`, ...). Version 3.4.0
+  renamed `--no-color-palette` to `--no-color-blocks` and the `license` field
+  to `licenses`.
 - A [Nerd Font](https://www.nerdfonts.com/) in your terminal for the language
   icons and the rounded caps. Without one, set `icons = false` and plain
   `caps`.
@@ -70,7 +71,7 @@ On narrow terminals the bar shrinks to at most a quarter of the status bar.
 
 `args` is passed to onefetch as-is. For example, `{ "--include-hidden" }`
 counts hidden files, `{ "--exclude", "vendor" }` skips a directory, and
-`{ "--type", "programming", "markup", "data" }` also counts data files such as
+`{ "--language-types", "programming", "markup", "data" }` also counts data files such as
 JSON and YAML. Leave out options the plugin sets itself, such as
 `--number-of-languages` (use `languages`) and `--nerd-fonts` (use `icons`).
 
